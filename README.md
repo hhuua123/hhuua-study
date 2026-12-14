@@ -18,7 +18,7 @@
 | --- | --- |
 | [架构生长实验室](https://blog.hhuua.xyz/architecture/) | 跟着虚构的「青屿小店」走过 15 个阶段，从单机到 Kubernetes。追踪一次请求，调整部署配置，比较每次改造的收益和月费用。 |
 | [锈岛求生](https://blog.hhuua.xyz/rust/) | 从 Python 过渡到 Rust，用猜数字游戏练习输入与控制流，在项目里理解所有权、借用和错误处理，最后可以挑战用标准库编写 Web 服务器。 |
-| [Go 训练场](https://blog.hhuua.xyz/go/) | 通过 24 关、150 道练习，从函数和文件读写走到测试与并发。动手做词频统计器、JSON 学生库和并发流水线。 |
+| [Go 训练场](https://blog.hhuua.xyz/go/) | 在 40 节课里用对照实验学习语法、标准库、测试与并发。跟做三个项目，再独立交付访问日志分析器和批量缩略图服务。 |
 | [炼丹修行录](https://blog.hhuua.xyz/alchemy/) | 从单个神经元出发，亲手切分词元、查看注意力如何分配，再调节采样温度，观察模型选择下一个词元的方式。 |
 | [文电训练营](https://blog.hhuua.xyz/gongwen/) | 在 13 章实训中使用 DeepSeek DSH，练习通知、请示、会议纪要等六类公文，从整理写作要素到逐句审校成稿。 |
 
@@ -60,3 +60,5 @@ node tools/architecture/export-handbook.cjs
 ```
 
 架构课程的内容组织与编辑要求见[课程说明](docs/architecture.md)和[讲义编写约定](docs/handbook-editorial.md)。
+
+Go 课程的数据格式、项目打包和验证步骤见 [Go 训练场维护说明](public/go/README.md)。

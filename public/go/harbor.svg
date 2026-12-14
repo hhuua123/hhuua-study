@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 338" fill="none">
+<defs>
+ <linearGradient id="sea" x2="0" y2="1"><stop stop-color="#75dee6"/><stop offset="1" stop-color="#329fda"/></linearGradient>
+ <linearGradient id="fog"><stop stop-color="#def5ff"/><stop offset=".32" stop-color="#def5ff" stop-opacity="0"/></linearGradient>
+ <g id="cloud" fill="#fff"><path d="M0 30q2-14 25-14Q31-4 53 4q25-20 44 9 23-4 27 14h14q10 0 10 6H0Z"/></g>
+ <path id="bird" d="M0 0q10-2 17 8 2-10 14-13" stroke="#265983" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+ <g id="spark" fill="#fff"><path d="M0-10 3-2 10 0 3 2 0 10-3 2-10 0-3-2Z"/></g>
+ <path id="rip" d="M0 0h38m8 0h9" stroke="#e2fffd" stroke-width="3" stroke-linecap="round"/>
+</defs>
+<path fill="#def5ff" d="M0 0h820v338H0z"/>
+<circle cx="696" cy="104" r="74" fill="#fff2b3"/>
+<use href="#cloud" transform="translate(101 100) scale(1.16)"/>
+<use href="#cloud" transform="translate(550 60) scale(.72)"/>
+<use href="#cloud" transform="translate(740 22)"/>
+<use href="#cloud" transform="translate(290 27) scale(.66)"/>
+<path fill="#acdef0" d="M40 229Q150 142 235 194q92-81 168-2 93-51 185-4 75-61 158-36l74-37v160H40"/>
+<path fill="#84c5e0" d="M0 240q135-81 234-27 73-36 155-7l174 1q86-44 129-16l128-20v87H0"/>
+<path fill="url(#sea)" d="M0 224q125-14 266 0t273-3q134-9 281 1v116H0Z"/>
+<path d="M604 232h200m-170 7h71m-162 6h42m136 3h60" stroke="#e6ffff" stroke-width="4" stroke-linecap="round"/>
+<!-- 岩岸和灯塔 -->
+<g stroke="#214869" stroke-width="3.5" stroke-linejoin="round">
+ <path fill="#fcfcf4" d="M675 192l12-92h30l14 99Z"/>
+ <path fill="#ff6e53" stroke="none" d="M685 130h34l3 20h-40zm-5 40h45l4 23h-52z"/>
+ <path fill="#fef4ae" d="M686 103V78h32v25Z"/>
+ <path d="M693 82v17m17-17v17M702 64V50"/>
+ <path fill="#ff7053" d="m679 78 23-19 23 19z"/>
+ <path fill="#224f75" d="M679 102h46v6h-46zM699 116h5v8h-5zM699 156h5v8h-5z"/>
+ <path fill="#fff" d="M733 192v-31h49v36"/>
+ <path fill="#ff7556" d="m724 164 14-19h37l16 19z"/>
+ <path fill="#335879" d="M746 176h9v14h-9z"/>
+ <path fill="#66c599" d="M626 207q-4-22 21-20 8-23 27-4 20-10 33 11 29-17 44 0 23-17 35-12 4-22 34-18v51z"/>
+ <path fill="#51769a" d="m598 223 15-16 30-5 12-10 32 6 25-4 25 12 14-9 23 3 11-16 35-4v45Z"/>
+ <path d="m643 203-6 8m75-17 10 19m61-28-2 11" stroke="#2e537b"/>
+</g>
+<use href="#bird" transform="translate(236 63) rotate(-9)"/>
+<use href="#bird" transform="translate(276 84) scale(.65)"/>
+<use href="#bird" transform="translate(588 108) rotate(10) scale(.8)"/>
+<path d="M24 294c129-6 151-74 210-36 63 41-68 66-55 22 11-39 88-3 145 2" stroke="#fff" stroke-width="3.5" stroke-dasharray="8 8" stroke-linecap="round"/>
+<path fill="#207db9" opacity=".63" d="M274 298q124-17 344-4 77 9-32 15-194 14-294-3Z"/>
+<g stroke="#173757" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+ <!-- 船尾桅杆 -->
+ <path d="M337 238 323 84"/>
+ <path fill="#ff6d4c" d="M324 90q-23-9-66 15l15 8-13 18q35-17 67-9z"/>
+ <path fill="#ffca41" d="M294 106l5-6 3 6 7 2-6 4 1 6-6-3-6 3 1-7-6-3Z" stroke="none"/>
+ <circle cx="323" cy="84" r="6" fill="#ffc83b"/>
+ <!-- 吉祥物 -->
+ <path fill="#ffbe2d" d="M369 244q1-65 52-75l81 2q51 16 51 75"/>
+ <path fill="#ff7954" d="M397 182q-14 3-14 16l48 36 29-9-48-45zm105 2 28 9-49 43-21-11z"/>
+ <g transform="rotate(-7 454 136)">
+ <circle cx="384" cy="106" r="23" fill="#54ccea"/><circle cx="384" cy="106" r="10" fill="#286589" stroke="none"/>
+ <circle cx="525" cy="106" r="23" fill="#54ccea"/><circle cx="525" cy="106" r="10" fill="#286589" stroke="none"/>
+ <path fill="#5fd5ee" d="M376 143q-2-73 80-74 82 1 82 76 1 60-80 62-81-1-82-64Z"/>
+ <path fill="#36b9de" stroke="none" d="M380 132q11 61 85 60 49-1 69-30-11 43-80 42-82-5-74-72"/>
+ <ellipse cx="431" cy="136" rx="26" ry="31" fill="white"/>
+ <ellipse cx="492" cy="136" rx="26" ry="31" fill="white"/>
+ <g fill="#152f50" stroke="none"><ellipse cx="441" cy="139" rx="10" ry="13"/><ellipse cx="502" cy="139" rx="10" ry="13"/></g>
+ <g fill="#fff" stroke="none"><circle cx="444" cy="134" r="3.5"/><circle cx="505" cy="134" r="3.5"/></g>
+ <path fill="#fff" stroke-width="3.5" d="m453 177 1 16q11 5 20 0l1-16M464 181v12"/>
+ <ellipse cx="463" cy="168" rx="24" ry="14" fill="#ffe3ba" stroke-width="3.5"/>
+ <ellipse cx="463" cy="159" rx="12" ry="7" fill="#173757"/>
+ <path stroke-width="3" d="M463 164v6m-9 1q6 4 9-1 4 5 10 0"/>
+ <path stroke="#f79084" stroke-width="7" d="M401 165h12m100 0h10"/>
+ <path fill="#ffbd29" d="M384 95q2-66 70-66 66 0 71 67Z"/>
+ <path fill="#ffdc66" stroke-width="4" d="M436 86q3-49 11-57 13-8 24 2 7 13 5 54Z"/>
+ <path fill="#ffcb3e" d="M379 91q72-15 154 0 13 2 8 15l-155-1q-17 0-7-14Z"/>
+ <path stroke="#fff3b8" d="M404 72q4-13 17-19"/>
+ </g>
+ <!-- 船舷和救生圈 -->
+ <path fill="#2769bd" d="m305 233 297-8q-11 47-57 69H341q-21-18-36-61"/>
+ <path fill="#fffdf2" d="M296 222q131 10 310-12l-4 24q-182 19-300 9Z"/>
+ <path fill="#ff7256" d="M327 277q161 6 248-6l-29 23H342Z"/>
+ <path d="m383 254-29 1m41 6-25 1m42 6h-22" stroke="#bcefff" stroke-width="4"/>
+ <circle cx="523" cy="254" r="33" fill="#fff"/>
+ <circle cx="523" cy="254" r="24" stroke="#ff7050" stroke-width="15" stroke-linecap="butt" stroke-dasharray="19 18.7" transform="rotate(-24 523 254)"/>
+ <circle cx="523" cy="254" r="14" fill="#2769bd" stroke-width="4"/>
+ <path fill="#70d9eb" d="M392 238q-12-1-11-14 0-17 18-18 16 1 18 15 1 18-25 17Zm142-8q-12 0-14-13-2-16 16-19 15 0 20 13 3 17-22 19Z"/>
+</g>
+<path fill="#efffff" d="M237 300q28-22 48-12-11-28 39-8-15-29 24 1l19 11 206-3q18-22 41-25l-12 17q24-13 45 5l-30 1 17 9q-160 13-397 4Z"/>
+<path fill="#73e1ed" d="M303 300q49-7 103-2l179-3-25 9-212 1z"/>
+<use href="#rip" x="665" y="281"/><use href="#rip" x="568" y="318"/><use href="#rip" x="235" y="320"/><use href="#rip" x="756" y="306"/>
+<use href="#spark" x="290" y="179"/><use href="#spark" x="648" y="297"/><use href="#spark" x="558" y="55"/>
+<path fill="url(#fog)" d="M0 0h284v338H0z"/>
+</svg>
