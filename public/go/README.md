@@ -4,11 +4,11 @@
 
 ## 课程维护
 
-- course.js 使用 lesson 模板，每节依次包含目标与正文、示例、输出、三步推演、辨析、实作、参考填入内容、用例、提示。段落之间用独立一行的双冒号分开。导入列表不用写 fmt。
-- experiments.js 按章节顺序给出小标题、实验目标、代码变更前后、预期输出、解释。改动原例后同步更新变式。
-- projects.js 包含阶段作业、项目规格、前三项带做步骤和人工验收。kits/ 保存原始测试与样本。独立项目没有解答。修改用例名称时同步 app.js 中 verifyReport 的测试清单。
+- course.js 使用 lesson 模板，每节依次包含目标与正文、示例、输出、三步推演、辨析、实作、参考填入内容、用例、提示。各大区块之间用独立一行的双冒号分开。正文里 # 表示小标题，> 表示示意代码，= 表示纸上推演或预期结果，$ 标记终端命令。@demo 决定可运行示例的插入位置。! 引出问题，单个竖线后面写解释。~ 说明动手练习第一步。导入列表不用写 fmt。
+- experiments.js 按章节顺序给出实验目标、代码变更前后、预期输出、解释。改动原例后同步更新变式。
+- projects.js 包含阶段作业、项目规格、前三项带做步骤和人工验收。kits/ 保存原始测试与样本。带做项目用 main.go.txt 生成包内起步文件 main.go。独立项目不含起步代码与解答。修改用例名称时同步 app.js 中 verifyReport 的测试清单。
 - lab.js 负责编辑与执行。实作比较完整程序的输出，不能据此推断代码结构、并发上限或复杂度。报告按包名及通过的测试项核对，属于学习自测。
-- 课程结构参考 [Go 官方教程](https://go.dev/doc/tutorial/)、[A Tour of Go](https://go.dev/tour/list)、[模块组织](https://go.dev/doc/modules/layout)、[并发流水线](https://go.dev/blog/pipelines)、[竞态检测](https://go.dev/doc/articles/race_detector)、[标准库](https://pkg.go.dev/std)。每节另有直达官方资料的链接。
+- 讲解从学员遇到的情景和问题展开，技术细节参考 [Go 官方教程](https://go.dev/doc/tutorial/)、[A Tour of Go](https://go.dev/tour/list)、[模块组织](https://go.dev/doc/modules/layout)、[并发流水线](https://go.dev/blog/pipelines)、[竞态检测](https://go.dev/doc/articles/race_detector)、[标准库](https://pkg.go.dev/std)。每节另有直达官方资料的链接。
 
 ## 重新打包与验证
 

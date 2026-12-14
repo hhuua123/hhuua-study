@@ -1,0 +1,27 @@
+package main
+
+import (
+	"log"
+	"net/http"
+	"time"
+)
+
+type Item struct {
+	ID   int    `json:"id"`
+	Name string `json:"name"`
+}
+
+func newHandler() http.Handler {
+	mux := http.NewServeMux()
+	mux.HandleFunc("GET /items/{id}", func(w http.ResponseWriter, r *http.Request) {
+		// 还没保存任何物品，先让所有查询都返回“未找到”。
+		http.NotFound(w, r)
+	})
+	return mux
+}
+
+func main() {
+	s := http.Server{Addr: "127.0.0.1:8080", Handler: newHandler(), ReadTimeout: 5 * time.Second, WriteTimeout: 5 * time.Second}
+	log.Print("正在等待请求  http://127.0.0.1:8080/items/1")
+	log.Fatal(s.ListenAndServe())
+}

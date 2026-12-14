@@ -26,6 +26,15 @@ try {
       [
         "# " + p.name,
         p.desc,
+        ...(p.steps
+          ? [
+              "## 起步程序",
+              p.launch,
+              "~~~\n" + p.command + "\n~~~",
+              "main.go 是一个能运行的起点，还不满足下面的要求。请修改它，保留 go.mod 和测试文件。",
+            ]
+          : []),
+        "## 项目要求",
         ...p.spec,
         "## 示例",
         "~~~\n" + p.sample + "\n~~~",
@@ -37,7 +46,11 @@ try {
         "报告只用于本地自测。自动用例无法证明资源上限、所有竞态或部署质量，请另行完成人工验收。",
       ].join("\n\n"),
     );
-    for (const f of fs.readdirSync(src)) if (f !== "answer.go") fs.copyFileSync(src + f, dest + "/" + f);
+    for (const f of fs.readdirSync(src))
+      if (f !== "answer.go") {
+        if (!p.steps && /\.go(?:\.txt)?$/.test(f)) assert(f.endsWith("_test.go"), "独立项目只提供验收代码");
+        fs.copyFileSync(src + f, dest + "/" + (f === "main.go.txt" ? "main.go" : f));
+      }
     const zip = path.resolve("kits/" + p.id + ".zip");
     // Stable metadata keeps unchanged archives byte-identical across local rebuilds.
     const archive = path.join(tmp, p.id + ".zip");
@@ -53,6 +66,7 @@ try {
     run("zip", ["-qX", archive, ...files], { cwd: tmp, env: { ...process.env, TZ: "UTC" } });
     fs.copyFileSync(archive, zip);
     if (test && p.steps) {
+      run("go", ["build", "-o", path.join(tmp, p.id + "-start"), "."], { cwd: dest, stdio: "inherit" });
       fs.copyFileSync(src + "answer.go", dest + "/main.go");
       run("go", ["test", "-race", "-count=1", "-timeout=90s", "."], { cwd: dest, stdio: "inherit" });
     }
@@ -65,7 +79,11 @@ try {
     assert(
       l.options[l.key] &&
         l.why &&
-        l.text.length >= 2 &&
+        l.text.filter((t) => t === "@demo").length === 1 &&
+        l.text.filter((t) => t.startsWith("~")).length === 1 &&
+        l.text.filter((t) => t.startsWith("!")).length === 1 &&
+        l.text.filter((t) => t.startsWith("#")).length >= 2 &&
+        l.text.every((t) => !t.startsWith("!") || t.split(/(?<![|])[|](?![|])/).length === 2) &&
         l.walk.length === 3 &&
         l.start !== l.answer &&
         l.cases.every((a) => a.length === 2),

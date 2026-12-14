@@ -45,15 +45,24 @@ function splitMain(code) {
   const i = code.lastIndexOf("func main()");
   return [code.slice(0, i), code.slice(i)];
 }
+function labParts(l, practice, variant) {
+  if (!practice) return [variant ? l.variant : l.example, "", ""];
+  if (l.standalone) return [l.start, "", ""];
+  if (l.id === 4) {
+    const [head, tail] = l.start.split("/* TODO */");
+    return ["/* TODO */", tail, head];
+  }
+  return [...splitMain(l.start), ""];
+}
 function editor(l, practice = false, variant = false) {
   const id = (practice ? "p" : variant ? "v" : "e") + l.id;
-  const [initial, tail] = practice ? splitMain(l.start) : [variant ? l.variant : l.example, ""];
+  const [initial, tail, head] = labParts(l, practice, variant);
   const lines = Math.max(7, Math.min(21, initial.trimEnd().split("\n").length + 1));
   return `<div class="lab" data-lab="${id}">
- <div class="labtop"><span><i></i><i></i><i></i>main.go</span><div><button data-reset>还原</button><button data-labcopy="1">复制完整代码</button></div></div>
+ <div class="labtop"><span><i></i><i></i><i></i>${head ? "练习区 · 已提供 cents" : "main.go"}</span><div><button data-reset>还原</button><button data-labcopy="1">复制完整代码</button></div></div>
  <div class="edit" style="--lines:${lines}"><pre aria-hidden="true"></pre><textarea autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" wrap="off" maxlength="35000" aria-label="${practice ? "实作" : variant ? "对照实验" : "示例"}代码"></textarea></div>
- ${tail ? '<details class="driver"><summary>查看只读测试入口 · 运行时自动附加</summary><pre>' + highlight(tail) + "</pre></details>" : ""}
- <div class="tools"><button class="run">▶　${practice ? "运行并验收" : variant ? "运行对照实验" : "运行示例"}</button><span>⌘ / Ctrl + Enter</span><button data-download>下载 main.go</button></div>
+ ${tail && !head ? '<details class="driver"><summary>查看测试入口 · 运行时自动附加</summary><pre>' + highlight(tail) + "</pre></details>" : ""}
+ <div class="tools"><button class="run">▶　${practice ? "运行并验收" : variant ? "运行对照实验" : id.startsWith("ew") ? "运行作业" : "运行示例"}</button><span>⌘ / Ctrl + Enter</span><button data-download>下载 main.go</button></div>
  <div class="result" role="status" hidden></div></div>`;
 }
 function diagnostic(s) {
@@ -72,13 +81,14 @@ function bindLab(el, l) {
   const id = el.dataset.lab,
     practice = id.startsWith("p"),
     variant = id.startsWith("v");
-  const [initial, tail] = practice ? splitMain(l.start) : [variant ? l.variant : l.example, ""];
+  const [initial, tail, head] = labParts(l, practice, variant);
   const ta = $("textarea", el),
     pre = $(".edit pre", el),
     result = $(".result", el),
     run = $(".run", el);
-  const full = () => ta.value.trimEnd() + "\n\n" + tail;
-  ta.value = state.drafts[id] ?? initial.trimEnd();
+  const full = () => head + ta.value.trimEnd() + (head ? "" : "\n\n") + tail;
+  const key = practice && l.id <= 4 ? "intro-" + id : id;
+  ta.value = state.drafts[key] ?? initial.trimEnd();
   function sync() {
     pre.scrollTop = ta.scrollTop;
     pre.scrollLeft = ta.scrollLeft;
@@ -96,13 +106,18 @@ function bindLab(el, l) {
   };
   ta.oninput = () => {
     paint();
-    state.drafts[id] = ta.value;
+    state.drafts[key] = ta.value;
     if (practice && state.passed[l.id]) {
       delete state.passed[l.id];
       statusLesson(l);
     }
     save();
-    result.hidden = true;
+    if (run.disabled) {
+      result.hidden = true;
+    } else if (!result.hidden && !result.classList.contains("stale")) {
+      result.className = "result stale";
+      result.textContent = "上次运行的结果 · 代码已修改，请再运行一次\n" + result.textContent;
+    }
   };
   ta.onkeydown = (e) => {
     if (e.isComposing) return;
